@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Estacionamento{% endblock %}</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+</head>
+<body>
+  {% if g.usuario %}
+  <header>
+    <strong>🅿️ Estacionamento</strong>
+    <nav>
+      <a href="{{ url_for('painel') }}">Painel</a>
+      <a href="{{ url_for('movimentacoes') }}">Movimentações</a>
+      <a href="{{ url_for('clientes') }}">Clientes</a>
+      <a href="{{ url_for('veiculos') }}">Veículos</a>
+      <a href="{{ url_for('vagas') }}">Vagas</a>
+      {% if g.usuario['perfil'] == 'admin' %}<a href="{{ url_for('usuarios') }}">Usuários</a>{% endif %}
+    </nav>
+    <form method="post" action="{{ url_for('sair') }}">
+      <input type="hidden" name="csrf" value="{{ token_csrf() }}">
+      <span>{{ g.usuario['nome'] }}</span>
+      <button class="secundario">Sair</button>
+    </form>
+  </header>
+  {% endif %}
+  <main>
+    {% for categoria, mensagem in get_flashed_messages(with_categories=true) %}
+      <p class="mensagem {{ categoria }}" role="alert">{{ mensagem }}</p>
+    {% endfor %}
+    {% block conteudo %}{% endblock %}
+  </main>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
