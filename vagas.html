@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% from "macros.html" import topo, excluir %}
+{% block titulo %}Vagas{% endblock %}
+{% block conteudo %}
+{{ topo("Vagas", busca, "Buscar pelo número", url_for('vaga_form'), "Nova vaga") }}
+<div class="tabela"><table>
+  <tr><th>Número</th><th>Tipo</th><th>Situação</th><th>Ações</th></tr>
+  {% for a in lista %}
+  <tr><td>{{ a['numero'] }}</td><td>{{ a['tipo'] }}</td><td>{{ 'Ocupada (' ~ a['placa'] ~ ')' if a['placa'] else 'Livre' }}</td>
+    <td class="acoes"><a href="{{ url_for('vaga_form', registro_id=a['id']) }}">Editar</a>
+      {{ excluir(url_for('vaga_excluir', registro_id=a['id'])) }}</td></tr>
+  {% else %}<tr><td colspan="4">Nenhum registro encontrado.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}
