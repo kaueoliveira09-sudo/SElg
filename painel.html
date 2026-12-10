@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block titulo %}Painel{% endblock %}
+{% block conteudo %}
+<h1>Painel</h1>
+<div class="grade">
+  <div class="numero"><b>{{ totais['vagas'] - totais['ocupadas'] }}</b>Vagas livres</div>
+  <div class="numero"><b>{{ totais['ocupadas'] }}</b>Vagas ocupadas</div>
+  <div class="numero"><b>{{ totais['clientes'] }}</b>Clientes</div>
+  <div class="numero"><b>{{ totais['veiculos'] }}</b>Veículos</div>
+</div>
+<p><a class="botao" href="{{ url_for('movimentacao_form') }}">Registrar entrada</a></p>
+<h2>Mapa de vagas</h2>
+<div class="grade">
+  {% for vaga in vagas %}
+    <div class="vaga {{ 'ocupada' if vaga['placa'] else 'livre' }}">
+      <b>{{ vaga['numero'] }}</b>{{ vaga['tipo'] }}<br>{{ vaga['placa'] or 'Livre' }}
+    </div>
+  {% else %}
+    <p>Nenhuma vaga cadastrada.</p>
+  {% endfor %}
+</div>
+<p><small>Preço por hora iniciada: Carro {{ precos['Carro']|dinheiro }} · Moto {{ precos['Moto']|dinheiro }}</small></p>
+{% endblock %}
