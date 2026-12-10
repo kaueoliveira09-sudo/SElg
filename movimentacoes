@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% from "macros.html" import topo, excluir, csrf %}
+{% block titulo %}Movimentações{% endblock %}
+{% block conteudo %}
+{{ topo("Movimentações", busca, "Buscar por placa ou vaga", url_for('movimentacao_form'), "Registrar entrada") }}
+<div class="tabela"><table>
+  <tr><th>Placa</th><th>Vaga</th><th>Entrada</th><th>Saída</th><th>Valor</th><th>Ações</th></tr>
+  {% for m in lista %}
+  <tr><td>{{ m['placa'] }}</td><td>{{ m['numero'] }}</td><td>{{ m['entrada']|data }}</td>
+    <td>{{ m['saida']|data }}</td><td>{{ m['valor_centavos']|dinheiro }}</td>
+    <td class="acoes">
+      {% if not m['saida'] %}
+        <form method="post" action="{{ url_for('registrar_saida', registro_id=m['id']) }}"
+              data-confirmar="Registrar a saída deste veículo?">{{ csrf() }}<button>Saída</button></form>
+        <a href="{{ url_for('movimentacao_form', registro_id=m['id']) }}">Editar</a>
+      {% endif %}
+      {{ excluir(url_for('movimentacao_excluir', registro_id=m['id'])) }}</td></tr>
+  {% else %}<tr><td colspan="6">Nenhum registro encontrado.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}
