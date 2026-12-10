@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% from "macros.html" import csrf %}
+{% block titulo %}Criar conta{% endblock %}
+{% block conteudo %}
+<form class="cartao" method="post" novalidate>
+  <h1>Criar conta</h1>
+  {{ csrf() }}
+  <label>Nome
+    <input name="nome" value="{{ dados.get('nome', '') }}" maxlength="100" required data-validar="nome">
+  </label>
+  <label>E-mail
+    <input type="email" name="email" value="{{ dados.get('email', '') }}" maxlength="254" required data-validar="email">
+  </label>
+  <label>Senha
+    <input type="password" name="senha" maxlength="128" required data-validar="senha">
+  </label>
+  <small>Mínimo de 8 caracteres, com maiúscula, minúscula e número ou símbolo.</small>
+  <label>Confirmar senha
+    <input type="password" name="confirmacao" maxlength="128" required data-validar="confirmacao">
+  </label>
+  <button>Criar conta</button>
+  <a href="{{ url_for('login') }}">Já tenho conta. Entrar</a>
+</form>
+{% endblock %}
