@@ -1,0 +1,43 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, Arial, sans-serif; background: #f1f4f8; color: #1d2733; }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 12px 24px; background: #12355b; color: #fff; }
+header nav { display: flex; flex-wrap: wrap; gap: 14px; flex: 1; }
+header a { color: #fff; text-decoration: none; }
+header a:hover { text-decoration: underline; }
+header form { display: flex; align-items: center; gap: 10px; }
+main { max-width: 1000px; margin: 0 auto; padding: 24px 16px; }
+h1 { font-size: 1.5rem; margin: 0 0 8px; }
+
+button, .botao { display: inline-block; border: 0; border-radius: 6px; padding: 9px 16px; background: #1769d1;
+  color: #fff; font: inherit; cursor: pointer; text-decoration: none; }
+button:hover, .botao:hover { filter: brightness(1.1); }
+.secundario { background: #5b6b7c; }
+.perigo { background: #c0392b; }
+
+input, select { width: 100%; padding: 9px; border: 1px solid #b8c4d2; border-radius: 6px; font: inherit; background: #fff; }
+input.invalido, select.invalido { border-color: #c0392b; }
+.aviso { display: block; color: #c0392b; font-size: .85rem; font-weight: normal; }
+
+.cartao { display: flex; flex-direction: column; gap: 12px; max-width: 420px; margin: 24px auto; padding: 24px;
+  background: #fff; border-radius: 10px; box-shadow: 0 2px 12px #0002; }
+.cartao label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
+.cartao a { text-align: center; }
+
+.mensagem { padding: 12px 16px; border-radius: 6px; }
+.mensagem.sucesso { background: #dcf5e3; color: #17692f; border: 1px solid #9bd8ac; }
+.mensagem.erro { background: #fde3e0; color: #98231a; border: 1px solid #f0aca5; }
+
+.topo { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.busca { display: flex; gap: 8px; margin: 12px 0; }
+.tabela { overflow-x: auto; background: #fff; border-radius: 8px; box-shadow: 0 1px 6px #0001; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #e3e8ee; }
+.acoes { display: flex; gap: 8px; align-items: center; }
+.acoes button { padding: 5px 10px; }
+
+.grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.numero, .vaga { padding: 16px; border-radius: 8px; background: #fff; box-shadow: 0 1px 6px #0001; text-align: center; }
+.numero b { display: block; font-size: 2rem; color: #12355b; }
+.vaga b { display: block; font-size: 1.3rem; }
+.vaga.livre { background: #dcf5e3; }
+.vaga.ocupada { background: #fde3e0; }
