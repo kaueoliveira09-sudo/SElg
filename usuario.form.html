@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% from "macros.html" import csrf %}
+{% block titulo %}Usuário{% endblock %}
+{% block conteudo %}
+<form class="cartao" method="post" novalidate>
+  <h1>{% if primeiro %}Criar administrador{% elif novo %}Novo usuário{% else %}Editar usuário{% endif %}</h1>
+  {{ csrf() }}
+  <label>Nome
+    <input name="nome" value="{{ dados.get('nome', '') }}" maxlength="100" required data-validar="nome">
+  </label>
+  <label>E-mail
+    <input type="email" name="email" value="{{ dados.get('email', '') }}" maxlength="254" required data-validar="email">
+  </label>
+  {% if not primeiro %}
+  <label>Perfil
+    <select name="perfil" required>
+      <option value="operador">Operador</option>
+      <option value="admin" {% if dados.get('perfil') == 'admin' %}selected{% endif %}>Administrador</option>
+    </select>
+  </label>
+  {% endif %}
+  <label>Senha {% if not novo %}<small>(deixe em branco para manter a atual)</small>{% endif %}
+    <input type="password" name="senha" maxlength="128" data-validar="senha" {% if novo %}required{% endif %}>
+  </label>
+  <small>Mínimo de 8 caracteres, com maiúscula, minúscula e número ou símbolo.</small>
+  <label>Confirmar senha
+    <input type="password" name="confirmacao" maxlength="128" data-validar="confirmacao" {% if novo %}required{% endif %}>
+  </label>
+  <button>Salvar</button>
+  {% if not primeiro %}<a href="{{ url_for('usuarios') }}">Cancelar</a>{% endif %}
+</form>
+{% endblock %}
