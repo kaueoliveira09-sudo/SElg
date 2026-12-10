@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% from "macros.html" import csrf %}
+{% block titulo %}Login{% endblock %}
+{% block conteudo %}
+<form class="cartao" method="post" novalidate>
+  <h1>🅿️ Estacionamento</h1>
+  {{ csrf() }}
+  <label>E-mail
+    <input type="email" name="email" value="{{ email }}" required data-validar="email">
+  </label>
+  <label>Senha
+    <input type="password" name="senha" required>
+  </label>
+  <button>Entrar</button>
+  <a href="{{ url_for('criar_conta') }}">Não tem conta? Criar conta</a>
+</form>
+{% endblock %}
