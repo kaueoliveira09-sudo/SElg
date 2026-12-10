@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% from "macros.html" import topo, excluir %}
+{% block titulo %}Usuários{% endblock %}
+{% block conteudo %}
+{{ topo("Usuários", busca, "Buscar por nome ou e-mail", url_for('usuario_form'), "Novo usuário") }}
+<div class="tabela"><table>
+  <tr><th>Nome</th><th>E-mail</th><th>Perfil</th><th>Ações</th></tr>
+  {% for u in lista %}
+  <tr><td>{{ u['nome'] }}</td><td>{{ u['email'] }}</td><td>{{ u['perfil'] }}</td>
+    <td class="acoes"><a href="{{ url_for('usuario_form', registro_id=u['id']) }}">Editar</a>
+      {{ excluir(url_for('usuario_excluir', registro_id=u['id'])) }}</td></tr>
+  {% else %}<tr><td colspan="4">Nenhum registro encontrado.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}
