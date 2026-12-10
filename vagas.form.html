@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% from "macros.html" import csrf %}
+{% block titulo %}Vaga{% endblock %}
+{% block conteudo %}
+<form class="cartao" method="post" novalidate>
+  <h1>{{ 'Nova vaga' if novo else 'Editar vaga' }}</h1>
+  {{ csrf() }}
+  <label>Número da vaga
+    <input name="numero" value="{{ dados.get('numero', '') }}" maxlength="5" placeholder="A01"
+           required data-mascara="vaga">
+  </label>
+  <label>Tipo
+    <select name="tipo" required>
+      <option value="">Selecione</option>
+      {% for t in ['Carro', 'Moto'] %}<option {% if dados.get('tipo') == t %}selected{% endif %}>{{ t }}</option>{% endfor %}
+    </select>
+  </label>
+  <button>Salvar</button>
+  <a href="{{ url_for('vagas') }}">Cancelar</a>
+</form>
+{% endblock %}
