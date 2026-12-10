@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% from "macros.html" import csrf %}
+{% block titulo %}Movimentação{% endblock %}
+{% block conteudo %}
+<form class="cartao" method="post" novalidate>
+  <h1>{{ 'Registrar entrada' if novo else 'Editar movimentação' }}</h1>
+  {{ csrf() }}
+  {% if not lista_veiculos %}<p class="mensagem erro">Nenhum veículo cadastrado.</p>{% endif %}
+  {% if not lista_vagas %}<p class="mensagem erro">Nenhuma vaga cadastrada. <a href="{{ url_for('vaga_form') }}">Cadastrar vaga</a></p>{% endif %}
+  <a href="{{ url_for('veiculo_form') }}">+ Cadastrar novo veículo</a>
+  <label>Veículo
+    <select name="veiculo_id" required>
+      <option value="">Selecione</option>
+      {% for c in lista_veiculos %}
+      <option value="{{ c['id'] }}" {% if dados.get('veiculo_id')|string == c['id']|string %}selected{% endif %}>{{ c['placa'] }} — {{ c['modelo'] }} ({{ c['categoria'] or c['tipo'] }})</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Vaga
+    <select name="vaga_id" required>
+      <option value="">Selecione</option>
+      {% for a in lista_vagas %}
+      <option value="{{ a['id'] }}" {% if dados.get('vaga_id')|string == a['id']|string %}selected{% endif %}>{{ a['numero'] }} ({{ a['tipo'] }}){% if a['placa'] %} — ocupada{% endif %}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <button>Salvar</button>
+  <a href="{{ url_for('movimentacoes') }}">Cancelar</a>
+</form>
+{% endblock %}
