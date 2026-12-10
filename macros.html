@@ -1,0 +1,19 @@
+{# Pedaços de tela reaproveitados #}
+{% macro csrf() %}<input type="hidden" name="csrf" value="{{ token_csrf() }}">{% endmacro %}
+
+{% macro topo(titulo, busca, dica, link_novo, texto_novo) %}
+<div class="topo">
+  <h1>{{ titulo }}</h1>
+  <a class="botao" href="{{ link_novo }}">{{ texto_novo }}</a>
+</div>
+<form class="busca" method="get">
+  <input name="busca" value="{{ busca }}" placeholder="{{ dica }}">
+  <button class="secundario">Buscar</button>
+</form>
+{% endmacro %}
+
+{% macro excluir(rota) %}
+<form method="post" action="{{ rota }}" data-confirmar="Deseja mesmo excluir este registro?">
+  {{ csrf() }}<button class="perigo">Excluir</button>
+</form>
+{% endmacro %}
