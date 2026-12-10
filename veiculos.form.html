@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% from "macros.html" import csrf %}
+{% block titulo %}Veículo{% endblock %}
+{% block conteudo %}
+<form class="cartao" method="post" novalidate>
+  <h1>{{ 'Novo veículo' if novo else 'Editar veículo' }}</h1>
+  {{ csrf() }}
+  {% if not donos %}<p class="mensagem erro">Nenhum cliente cadastrado. <a href="{{ url_for('cliente_form') }}">Cadastrar cliente</a></p>{% endif %}
+  <label>Placa
+    <input name="placa" value="{{ dados.get('placa', '') }}" maxlength="8" placeholder="ABC1D23"
+           required data-mascara="placa" data-validar="placa">
+  </label>
+  <label>Modelo
+    <input name="modelo" value="{{ dados.get('modelo', '') }}" minlength="2" maxlength="50" required>
+  </label>
+  <label>Cor
+    <input name="cor" value="{{ dados.get('cor', '') }}" minlength="3" maxlength="30" required>
+  </label>
+  <label>Categoria
+    <select name="categoria" required>
+      <option value="">Selecione</option>
+      {% for t in categorias %}<option {% if dados.get('categoria') == t %}selected{% endif %}>{{ t }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Cliente
+    <select name="cliente_id" required>
+      <option value="">Selecione</option>
+      {% for c in donos %}
+      <option value="{{ c['id'] }}" {% if dados.get('cliente_id')|string == c['id']|string %}selected{% endif %}>{{ c['nome'] }} — {{ c['cpf']|cpf }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <button>Salvar</button>
+  <a href="{{ url_for('veiculos') }}">Cancelar</a>
+</form>
+{% endblock %}
