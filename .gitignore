@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.venv/
+estacionamento.db
+chave_secreta.txt
