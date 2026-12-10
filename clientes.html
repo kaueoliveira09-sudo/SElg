@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "macros.html" import csrf %}
+{% block titulo %}Cliente{% endblock %}
+{% block conteudo %}
+<form class="cartao" method="post" novalidate>
+  <h1>{{ 'Novo cliente' if novo else 'Editar cliente' }}</h1>
+  {{ csrf() }}
+  <label>Nome
+    <input name="nome" value="{{ dados.get('nome', '') }}" maxlength="100" required data-validar="nome">
+  </label>
+  <label>CPF
+    <input name="cpf" value="{{ dados.get('cpf', '') }}" inputmode="numeric" maxlength="14"
+           placeholder="000.000.000-00" required data-mascara="cpf" data-validar="cpf">
+  </label>
+  <label>E-mail
+    <input type="email" name="email" value="{{ dados.get('email', '') }}" maxlength="254" required data-validar="email">
+  </label>
+  <label>Telefone
+    <input name="telefone" value="{{ dados.get('telefone', '') }}" inputmode="numeric" maxlength="15"
+           placeholder="(00) 00000-0000" required data-mascara="telefone" data-validar="telefone">
+  </label>
+  <button>Salvar</button>
+  <a href="{{ url_for('clientes') }}">Cancelar</a>
+</form>
+{% endblock %}
